@@ -1,7 +1,6 @@
 """Split a restaurant bill. Small on purpose: the point is the pipeline around it."""
 
-DEFAULT_TIP = 12
-
+DEFAULT_TIP = 15
 
 def split_bill(total, people, tip_percent=DEFAULT_TIP):
     """Return what each person pays, tip included, rounded to 2 decimals."""
