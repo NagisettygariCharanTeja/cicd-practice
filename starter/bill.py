@@ -14,4 +14,4 @@ def split_bill(total, people, tip_percent=DEFAULT_TIP):
 
 
 if __name__ == "__main__":
-    print("Each person pays:", split_bill(120, 4))
+    print("Each person pays:", split_bill(200, 4))
