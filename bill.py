@@ -8,7 +8,7 @@ def split_bill(total, people, tip_percent=DEFAULT_TIP):
         raise ValueError("people must be at least 1")
     if total < 0:
         raise ValueError("total cannot be negative")
-    with_tip = total * (100 - tip_percent) / 100
+    with_tip = total * (100 + tip_percent) / 100
     return round(with_tip / people, 2)
 
 
