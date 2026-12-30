@@ -11,14 +11,26 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
     steps:
       - name: Download the code
         uses: actions/checkout@v7
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
+          cache: pip
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run the tests
-        run: python -m pytest -v
+        run: python -m pytest -v --junitxml=report.xml
+      - name: Keep the test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report-${{ matrix.python-version }}
+          path: report.xml
+          retention-days: 7
